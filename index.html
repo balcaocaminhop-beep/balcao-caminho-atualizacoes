@@ -8,7 +8,9 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(ellipse at 0 0,#ffe5a9,transparent 56%),radial-gradient(ellipse at 100% 100%,#f4cf87,transparent 50%),#fff9ee;color:#442b19;text-align:center;font:16px/1.55 system-ui,sans-serif}
 main{width:min(100%,490px);padding:34px clamp(20px,6vw,48px);background:#fffefa;border-radius:28px;box-shadow:0 20px 65px #81470722;border:1px solid #ebce98;overflow:hidden}
-img{width:112px;height:112px;border-radius:50%;box-shadow:0 6px 18px #8a540c1a}
+header{position:relative;padding-top:112px}
+header::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:112px;height:112px;box-sizing:border-box;border:2px solid #dc9422;border-radius:50%;background:white}
+header img{position:absolute;top:-12px;left:calc(50% + 3.5px);transform:translateX(-50%);width:128px;height:132px;clip-path:circle(54.2px at 60.5px 68px)}
 h1{font:normal clamp(25px,6vw,34px)/1.12 Georgia,serif;margin:14px 0}
 header p{color:#87571c;font-size:14px;margin:10px 0}
 hr{border:0;height:1px;background:linear-gradient(90deg,transparent,#d1a358,transparent);margin:26px 0}
