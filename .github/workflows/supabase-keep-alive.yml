@@ -1,0 +1,46 @@
+name: Supabase Keep Alive
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2,10,18 * * *'
+
+permissions: {}
+
+jobs:
+  ping:
+    name: Ping Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Verificar resposta do banco
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          [[ "$SUPABASE_URL" =~ ^https://[a-z0-9]+\.supabase\.co/?$ ]] || {
+            echo "Confira SUPABASE_URL"
+            exit 1
+          }
+
+          [[ "$KEY" == sb_publishable_* ]] || {
+            echo "Confira SUPABASE_PUBLISHABLE_KEY"
+            exit 1
+          }
+
+          result=$(curl --silent --show-error --fail --max-time 25 --retry 2 \
+            -H "apikey: $KEY" \
+            -H "Content-Type: application/json" \
+            --data '{}' \
+            "${SUPABASE_URL%/}/rest/v1/rpc/balcao_status")
+
+          [[ "$result" == "true" ]] || {
+            echo "Resposta inesperada"
+            exit 1
+          }
+
+          echo "Banco acessível."
